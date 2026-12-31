@@ -675,6 +675,66 @@ main,
   text-decoration-color: var(--mint);
 }
 
+/* Small logo + blurb cards under a project, for supporting work that doesn't need its own row */
+.steam-events { grid-column: 1 / -1; }
+
+.steam-events__head { margin-bottom: 14px; }
+
+.steam-events__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  list-style: none;
+}
+
+.steam-card {
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.steam-card__logo {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  margin-bottom: 16px;
+}
+
+.steam-card__logo img {
+  max-width: min(100%, 170px);
+  max-height: 48px;
+  object-fit: contain;
+}
+
+.steam-card__date { font-size: 0.68rem; margin-bottom: 6px; }
+
+.steam-card__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.steam-card__text { color: var(--text-dim); font-size: 0.86rem; }
+
+.steam-card__text a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: rgba(242, 238, 230, 0.35);
+  text-underline-offset: 3px;
+}
+
+.steam-card__text a:hover { color: var(--mint); text-decoration-color: var(--mint); }
+
+@media (max-width: 1080px) {
+  .steam-events__grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .steam-events__grid { grid-template-columns: 1fr; }
+}
+
 .project__tags {
   display: flex;
   flex-wrap: wrap;
